@@ -1,0 +1,170 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Recipe</title>
+<style>
+:root{--bg:#f3efff;--card:#fff;--fg:#24123f;--ac:#d61f52;--ube:#6c3bd1;--mango:#ffb100;--leaf:#0a7d5c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1a0f2e;--card:#2a1c45;--fg:#f4eeff;--ac:#ff6b8f;--ube:#a98bff;--leaf:#3fd3a3;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:auto;max-width:640px;padding:16px 16px 96px;background:var(--bg);color:var(--fg);font:16px/1.55 ui-rounded,system-ui,sans-serif}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 14px}h2{margin:0 0 6px;font-size:1.3rem}h3{color:var(--ube);margin:18px 0 4px}
+.hero{background:linear-gradient(120deg,#6c3bd1,#d61f52);color:#fff;margin:-16px -16px 14px;padding:32px 20px 28px;border-radius:0 0 32px 32px;font-size:2.6rem}
+input,textarea,select,button{font:inherit;color:var(--fg);background:var(--card);border:2px solid #6c3bd140;border-radius:14px;padding:11px 14px}
+input:not([type=checkbox]),textarea,select{width:100%;margin:5px 0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf);vertical-align:-4px}
+button{margin:4px 4px 4px 0;font-weight:700;cursor:pointer}.p{background:#d61f52;border-color:#d61f52;color:#fff}
+:focus-visible{outline:3px solid var(--mango)}
+.c{background:var(--card);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 4px 0 #6c3bd126}
+.card{padding:0;overflow:hidden;cursor:pointer;box-shadow:0 5px 0 var(--k)}.card>div:last-child{padding:12px 16px}
+.art{height:130px;background:var(--k);display:grid;place-items:center;font-size:4.5rem}.art img{height:100%;border-radius:0}
+img{width:100%;max-height:240px;object-fit:cover;border-radius:18px}li label{display:block;padding:7px 0;border-bottom:1px dashed #6c3bd140}
+input:checked+span{text-decoration:line-through;opacity:.5}
+nav{position:fixed;left:10px;right:10px;bottom:10px;max-width:620px;margin:auto;display:flex;gap:6px;background:var(--card);padding:6px;border-radius:24px;box-shadow:0 4px 18px #24123f40}
+nav button{flex:1;margin:0;border:0;padding:10px 2px;font-size:.85rem}nav button:nth-child(3){background:var(--mango);color:#24123f}
+nav[hidden]{display:none}
+</style><main id="m"></main><nav><button onclick="go('list')">🏠 Recipes</button><button onclick="go('web')">🔎 Online</button><button onclick="draft=null;go('edit')">➕ Add</button><button onclick="go('more')">⚙️ Backup</button></nav><script>const SEED=[
+ {
+  "id": "1",
+  "name": "Spaghetti",
+  "cat": "Pasta",
+  "ing": [
+   "Spaghetti Noodles",
+   "Ground Beef",
+   "Ground Pork",
+   "Spaghetti Sauce",
+   "Hotdogs (cut diagonally)",
+   "Water or Broth",
+   "Banana Ketchup",
+   "Brown Sugar",
+   "Eden Cheese (shredded)",
+   "Garlic",
+   "Onion",
+   "Salt",
+   "Black Pepper",
+   "Oil or Butter",
+   "Reno (Liver Spread)"
+  ],
+  "steps": [
+   "Step 1: Cook Noodles and Prepare Meat",
+   "Cook the Spaghetti Noodles according to the package directions until they are firm. Drain and set aside.",
+   "Step 2: Sauté Aromatics and Meat",
+   "In a large pan, heat the Oil or Butter. Sauté the chopped Garlic, then add the chopped Onion until soft.",
+   "Add the Ground Beef and Ground Pork. Cook the meat completely, breaking it apart until it is fully browned. Drain off any excess fat.",
+   "Step 3: Add Hotdogs and Sauce Base",
+   "Add the sliced Hotdogs and cook for about 2 minutes until they are slightly browned.",
+   "Pour in the entire can of Spaghetti Sauce and a little Water or Broth.",
+   "Step 4: Sweeten and Simmer",
+   "Stir in the Banana Ketchup and the Brown Sugar. This adds the required Pinoy sweetness.",
+   "Season the sauce with Salt and Black Pepper to taste.",
+   "Turn the heat to low and let the sauce simmer for 15 to 20 minutes to thicken and blend the flavors.",
+   "Step 5: Serve",
+   "Serve the hot, sweet sauce generously over the cooked spaghetti noodles.",
+   "Top with plenty of shredded Eden Cheese before eating."
+  ],
+  "fav": false,
+  "photo": ""
+ },
+ {
+  "id": "2",
+  "name": "Caldereta",
+  "cat": "Main dish",
+  "ing": [
+   "Pork",
+   "Tomato Sauce",
+   "Water or Broth",
+   "Reno (Liver Spread)",
+   "Peanut Butter",
+   "Eden Cheese",
+   "Garlic",
+   "Onion",
+   "Soy Sauce",
+   "Calamansi",
+   "Potato",
+   "Carrots",
+   "Bell Pepper",
+   "Butter",
+   "Sugar",
+   "Black Pepper",
+   "Salt"
+  ],
+  "steps": [
+   "Step 1: Prepare and Marinate the Pork",
+   "Cut the Pork into cubes. Pork Belly (Liempo) or Ribs work best.",
+   "In a bowl, mix the pork with some Soy Sauce, a dash of Black Pepper, and a little Calamansi juice. Let it marinate for at least 30 minutes.",
+   "Simple Trick: Lightly fry your cubed Potatoes and Carrots until they are slightly golden. Set these aside. This keeps them firm in the stew.",
+   "Step 2: Sauté and Tenderize",
+   "In a pot, melt some Butter with a little cooking oil. Sauté the chopped Garlic until fragrant, then add the chopped Onion until soft.",
+   "Add the marinated Pork cubes (make sure to keep the marinade liquid). Sauté the pork until it is lightly browned on all sides.",
+   "Add the Tomato Sauce (or Tomato Paste with water) and the reserved marinade liquid. Add enough water or broth to fully cover the pork.",
+   "Bring the pot to a boil, then immediately turn the heat down to low. Cover the pot and simmer until the pork is fork-tender (about 45 to 60 minutes).",
+   "Step 3: Thicken the Sauce",
+   "Once the pork is tender, stir in the entire can of Reno (Liver Spread) and the Peanut Butter. Mix well until the sauce is completely smooth and thick.",
+   "Add a small amount of Sugar to balance the rich and savory flavors from the tomato and peanut butter.",
+   "Step 4: Add Vegetables and Finish",
+   "Add the pre-fried Potatoes and Carrots to the stew. Simmer for about 10 minutes until they are fully tender.",
+   "Add the Bell Pepper cubes. Cook for just 5 minutes so they stay slightly crisp.",
+   "Finally, stir in the cubes of Eden Cheese until they melt into the sauce, making it very creamy and cheesy.",
+   "Taste the sauce and adjust with more salt or black pepper if needed."
+  ],
+  "fav": false,
+  "photo": ""
+ },
+ {
+  "id": "3",
+  "name": "Fruit Salad",
+  "cat": "Dessert",
+  "ing": [
+   "Canned Fruit Cocktail",
+   "All-Purpose Cream (or Heavy Cream)",
+   "Sweetened Condensed Milk",
+   "Eden Cheese (Cubed or Shredded)",
+   "Fresh Apples (Diced)",
+   "Fresh Grapes (Halved or Sliced)",
+   "Nata de Coco (optional)",
+   "Salt (a pinch)"
+  ],
+  "steps": [
+   "Step 1: Drain the Fruit",
+   "Gently drain the Canned Fruit Cocktail, removing as much syrup as possible.",
+   "Simple Trick: Do not rinse the fruit, as the syrup helps with flavor.",
+   "Step 2: Prepare the Cream Base",
+   "In a large bowl, mix the cold All-Purpose Cream and the Sweetened Condensed Milk.",
+   "Whisk the cream mixture until it is smooth and uniform. Taste it and add more condensed milk if you prefer it sweeter.",
+   "Step 3: Combine and Chill",
+   "Add the drained Fruit Cocktail, the diced Fresh Apples, the Fresh Grapes, the Eden Cheese, and the Nata de Coco (if using) into the cream mixture.",
+   "Gently fold the mixture until everything is fully coated with the cream base.",
+   "Step 4: Final Set",
+   "Cover the bowl with plastic wrap and place it in the refrigerator.",
+   "Chill for at least 4 hours (or overnight). The chilling time is essential for the salad to fully set and taste best.",
+   "Simple Serving: Serve directly from the refrigerator while cold."
+  ],
+  "fav": false,
+  "photo": ""
+ }
+];</script><script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='karl-recipes';
+let R,q='',cf='',view='list',cur;
+R=[];
+function save(){google.script.run.withFailureHandler(()=>alert('Not saved to Google Sheets. Check your internet, then save again.')).saveRecipes(JSON.stringify(R));return true}
+const find=()=>R.find(r=>r.id===cur),lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean),img=r=>r.photo?`<img src="${E(r.photo)}">`:'';
+function go(v,id){view=v;cur=id;draw();scrollTo(0,0)}
+function list(){$('l').innerHTML=R.filter(r=>(!cf||(cf==='★'?r.fav:r.cat===cf))&&(r.name+r.ing.join()).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<div class="c card" style="--k:${tone(r)[0]}" onclick="go('show','${E(r.id)}')"><div class="art">${r.photo?img(r):tone(r)[1]}</div><div><h2>${r.fav?'★ ':''}${E(r.name)}</h2>${E(r.cat)} · ${r.ing.length} ingredients</div></div>`).join('')||'<p>No recipes found.</p>'}
+const tone=r=>/pasta/i.test(r.cat)?['#ffb100','🍝']:/dessert/i.test(r.cat)?['#ff7eb6','🍨']:/main|pork|beef/i.test(r.cat)?['#e5484d','🍲']:/chicken/i.test(r.cat)?['#ff8a3d','🍗']:/sea|fish/i.test(r.cat)?['#1fa8c9','🐟']:['#12a579','🥗'];
+function draw(){const m=$('m'),r=find();
+if(view==='list'){m.innerHTML=`<h1 class="hero">My Recipe 🍲</h1><input placeholder="Search name or ingredient" value="${E(q)}" oninput="q=this.value;list()"><select onchange="cf=this.value;list()"><option value="">All categories</option>${['★',...new Set(R.map(r=>r.cat))].map(c=>`<option ${c===cf?'selected':''}>${E(c)}</option>`).join('')}</select><div id="l"></div>`;list()}
+else if(view==='web'){m.innerHTML=`<h1>Search online</h1><input id="w" type="search" placeholder="Dish or main ingredient, e.g. chicken" value="${E(wq)}" onkeydown="if(event.key==='Enter')search()"><button class="p" onclick="search()">Search recipes</button><button onclick="gsearch()">Search Google</button><p>Online results are in English, from TheMealDB.</p><div id="o"></div>`;results()}
+else if(view==='more'){m.innerHTML=`<h1>Backup</h1><p>Save your recipes to a file, or load them back.</p><button class="p" onclick="backup()">Backup</button><button onclick="$('f').click()">Restore</button><input id="f" type="file" hidden onchange="restore(this.files[0])">`}
+else if(view==='show'){m.innerHTML=`<button onclick="go('list')">← Back</button><button onclick="fav()">${r.fav?'★ Favorite':'☆ Favorite'}</button><button onclick="go('edit',cur)">Edit</button><button onclick="del()">Delete</button><h1>${E(r.name)}</h1>${img(r)}<div class="c"><h2>Ingredients</h2><ul style="list-style:none;padding:0">${r.ing.map(i=>`<li><label><input type="checkbox"> <span>${E(i)}</span></label></li>`).join('')}</ul></div><div class="c"><h2>Steps</h2>${r.steps.map(s=>/^step \d+/i.test(s)?`<h3>${E(s)}</h3>`:`<p>${E(s)}</p>`).join('')}</div>`}
+else{const x=r||draft||{name:'',cat:'',ing:[],steps:[],photo:''};window.ph=x.photo;m.innerHTML=`<h1>${r?'Edit':'New'} recipe</h1><input id="n" placeholder="Name" value="${E(x.name)}"><input id="c" placeholder="Category" value="${E(x.cat)}"><details><summary>Paste a copied recipe to auto-fill</summary><textarea id="p" rows="5" placeholder="Include the words Ingredients and Steps (or Instructions)"></textarea><button onclick="split()">Auto-fill</button></details>Ingredients (one per line)<textarea id="i" rows="8">${E(x.ing.join('\n'))}</textarea>Steps (one per line)<textarea id="s" rows="12">${E(x.steps.join('\n'))}</textarea>Photo<input type="file" accept="image/*" onchange="photo(this.files[0])"><button onclick="ph='';alert('Photo will be removed when you save.')">Remove photo</button><br><button class="p" onclick="keep()">Save</button><button onclick="back()">Cancel</button>`}}
+let wq='',hits=[],msg='',draft=null;
+async function search(){const t=$('w').value.trim();if(!t)return;wq=t;hits=[];msg='Searching…';results();
+try{const res=await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s='+encodeURIComponent(t));if(!res.ok)throw 0;const d=await res.json();if(t!==wq)return;hits=d.meals||[];msg=hits.length?'':'Nothing found. Try a simpler word, or use Search Google and paste the recipe in Add.'}catch(e){msg='Could not connect. Check your internet and try again.'}if(view==='web')results()}
+function results(){$('o').innerHTML=msg&&!hits.length?`<p>${E(msg)}</p>`:hits.map((x,n)=>`<div class="c"><img src="${E(x.strMealThumb||'')}"><h2>${E(x.strMeal)}</h2>${E(x.strCategory||'')} · ${E(x.strArea||'')}<br><button class="p" onclick="use(${n})">Add and edit</button></div>`).join('')}
+function use(n){const x=hits[n],ing=[];for(let i=1;i<=20;i++){const a=(x['strIngredient'+i]||'').trim();if(a)ing.push(((x['strMeasure'+i]||'').trim()+' '+a).trim())}draft={name:x.strMeal,cat:x.strCategory||'Other',ing,steps:lines((x.strInstructions||'').replace(/\r/g,'')),photo:x.strMealThumb||''};go('edit')}
+function gsearch(){const u='https://www.google.com/search?q='+encodeURIComponent(($('w').value.trim()||'Filipino')+' recipe ingredients and steps');window.Android?Android.open(u):window.open(u)}
+function split(){let part,ing=[],st=[];for(const l of lines($('p').value)){if(/^(ingredients|sangkap)\b.{0,20}$/i.test(l))part=ing;else if(/^(steps|instructions|directions|method|procedure|paraan)\b.{0,20}$/i.test(l))part=st;else if(part)part.push(l.replace(/^([-•*▢]|\d+[.)])\s+/,''))}if(!ing.length&&!st.length)return alert('Add an Ingredients or Steps heading to the text.');if(ing.length)$('i').value=ing.join('\n');if(st.length)$('s').value=st.join('\n')}
+function keep(){const n=$('n').value.trim();if(!n)return alert('Please enter a name.');const old=find(),r={id:old?old.id:String(Date.now()),name:n,cat:$('c').value.trim()||'Other',ing:lines($('i').value),steps:lines($('s').value),photo:ph,fav:!!(old&&old.fav)},before=R;R=old?R.map(x=>x===old?r:x):[...R,r];if(save())go('show',r.id);else R=before}
+function del(){if(confirm('Delete this recipe?')){R=R.filter(r=>r.id!==cur);save();go('list')}}
+function fav(){const r=find();r.fav=!r.fav;save();draw()}
+function photo(f){if(!f)return;const i=new Image;i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ph=c.toDataURL('image/jpeg',.7)};i.src=URL.createObjectURL(f)}
+function backup(){const t=JSON.stringify(R);if(window.Android)return Android.save(t);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download='my-recipes.json';a.click()}
+async function restore(f){if(!f)return;try{const d=JSON.parse(await f.text());if(!d.every(r=>r.id&&r.name&&Array.isArray(r.ing)&&Array.isArray(r.steps)))throw 0;if(confirm('Replace all recipes with this backup?')){const b=R;R=d.map(r=>({...r,id:String(r.id).replace(/\W/g,''),cat:r.cat||'Other'}));if(!save())R=b;go('list')}}catch(e){alert('That is not a valid backup file.')}}
+function back(){if(view==='list')return false;view==='edit'&&cur?go('show',cur):go('list');return true}
+$('m').innerHTML='<p>Loading your recipes…</p>';document.querySelector('nav').hidden=true;
+google.script.run.withSuccessHandler(t=>{R=t===null?JSON.parse(JSON.stringify(SEED)):JSON.parse(t);document.querySelector('nav').hidden=false;draw()}).withFailureHandler(e=>{$('m').textContent='Could not load your recipes. Reload the page. '+e.message}).loadRecipes();
+</script>
