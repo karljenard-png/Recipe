@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Recipe</title>
+<style>
+:root{--bg:#f3efff;--card:#fff;--fg:#24123f;--ac:#d61f52;--ube:#6c3bd1;--mango:#ffb100;--leaf:#0a7d5c;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#1a0f2e;--card:#2a1c45;--fg:#f4eeff;--ac:#ff6b8f;--ube:#a98bff;--leaf:#3fd3a3;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:auto;max-width:640px;padding:16px 16px 96px;background:var(--bg);color:var(--fg);font:16px/1.55 ui-rounded,system-ui,sans-serif}
+h1{font-size:2rem;line-height:1.15;margin:8px 0 14px}h2{margin:0 0 6px;font-size:1.3rem}h3{color:var(--ube);margin:18px 0 4px}
+.hero{background:linear-gradient(120deg,#6c3bd1,#d61f52);color:#fff;margin:-16px -16px 14px;padding:32px 20px 28px;border-radius:0 0 32px 32px;font-size:2.6rem}
+input,textarea,select,button{font:inherit;color:var(--fg);background:var(--card);border:2px solid #6c3bd140;border-radius:14px;padding:11px 14px}
+input:not([type=checkbox]),textarea,select{width:100%;margin:5px 0}input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf);vertical-align:-4px}
+button{margin:4px 4px 4px 0;font-weight:700;cursor:pointer}.p{background:#d61f52;border-color:#d61f52;color:#fff}
+:focus-visible{outline:3px solid var(--mango)}
+.c{background:var(--card);border-radius:22px;padding:16px;margin:14px 0;box-shadow:0 4px 0 #6c3bd126}
+.card{padding:0;overflow:hidden;cursor:pointer;box-shadow:0 5px 0 var(--k)}.card>div:last-child{padding:12px 16px}
+.art{height:130px;background:var(--k);display:grid;place-items:center;font-size:4.5rem}.art img{height:100%;border-radius:0}
+img{width:100%;max-height:240px;object-fit:cover;border-radius:18px}li label{display:block;padding:7px 0;border-bottom:1px dashed #6c3bd140}
+input:checked+span{text-decoration:line-through;opacity:.5}
+nav{position:fixed;left:10px;right:10px;bottom:10px;max-width:620px;margin:auto;display:flex;gap:6px;background:var(--card);padding:6px;border-radius:24px;box-shadow:0 4px 18px #24123f40}
+nav button{flex:1;margin:0;border:0;padding:10px 2px;font-size:.85rem}nav button:nth-child(3){background:var(--mango);color:#24123f}
+</style><main id="m"></main><nav><button onclick="go('list')">🏠 Recipes</button><button onclick="go('web')">🔎 Online</button><button onclick="draft=null;go('edit')">➕ Add</button><button onclick="go('more')">⚙️ Backup</button></nav><script src="recipes.js"></script><script>
+const $=i=>document.getElementById(i),E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),KEY='karl-recipes';
+let R,q='',cf='',view='list',cur;
+try{R=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!Array.isArray(R))R=JSON.parse(JSON.stringify(SEED));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(R));return true}catch(e){alert('Storage is full. Use a smaller photo or delete some.');return false}}
+const find=()=>R.find(r=>r.id===cur),lines=s=>s.split('\n').map(x=>x.trim()).filter(Boolean),img=r=>r.photo?`<img src="${E(r.photo)}">`:'';
+function go(v,id){view=v;cur=id;draw();scrollTo(0,0)}
+function list(){$('l').innerHTML=R.filter(r=>(!cf||(cf==='★'?r.fav:r.cat===cf))&&(r.name+r.ing.join()).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a.name.localeCompare(b.name)).map(r=>`<div class="c card" style="--k:${tone(r)[0]}" onclick="go('show','${E(r.id)}')"><div class="art">${r.photo?img(r):tone(r)[1]}</div><div><h2>${r.fav?'★ ':''}${E(r.name)}</h2>${E(r.cat)} · ${r.ing.length} ingredients</div></div>`).join('')||'<p>No recipes found.</p>'}
+const tone=r=>/pasta/i.test(r.cat)?['#ffb100','🍝']:/dessert/i.test(r.cat)?['#ff7eb6','🍨']:/main|pork|beef/i.test(r.cat)?['#e5484d','🍲']:/chicken/i.test(r.cat)?['#ff8a3d','🍗']:/sea|fish/i.test(r.cat)?['#1fa8c9','🐟']:['#12a579','🥗'];
+function draw(){const m=$('m'),r=find();
+if(view==='list'){m.innerHTML=`<h1 class="hero">My Recipe 🍲</h1><input placeholder="Search name or ingredient" value="${E(q)}" oninput="q=this.value;list()"><select onchange="cf=this.value;list()"><option value="">All categories</option>${['★',...new Set(R.map(r=>r.cat))].map(c=>`<option ${c===cf?'selected':''}>${E(c)}</option>`).join('')}</select><div id="l"></div>`;list()}
+else if(view==='web'){m.innerHTML=`<h1>Search online</h1><input id="w" type="search" placeholder="Dish or main ingredient, e.g. chicken" value="${E(wq)}" onkeydown="if(event.key==='Enter')search()"><button class="p" onclick="search()">Search recipes</button><button onclick="google()">Search Google</button><p>Online results are in English, from TheMealDB.</p><div id="o"></div>`;results()}
+else if(view==='more'){m.innerHTML=`<h1>Backup</h1><p>Save your recipes to a file, or load them back.</p><button class="p" onclick="backup()">Backup</button><button onclick="$('f').click()">Restore</button><input id="f" type="file" hidden onchange="restore(this.files[0])">`}
+else if(view==='show'){m.innerHTML=`<button onclick="go('list')">← Back</button><button onclick="fav()">${r.fav?'★ Favorite':'☆ Favorite'}</button><button onclick="go('edit',cur)">Edit</button><button onclick="del()">Delete</button><h1>${E(r.name)}</h1>${img(r)}<div class="c"><h2>Ingredients</h2><ul style="list-style:none;padding:0">${r.ing.map(i=>`<li><label><input type="checkbox"> <span>${E(i)}</span></label></li>`).join('')}</ul></div><div class="c"><h2>Steps</h2>${r.steps.map(s=>/^step \d+/i.test(s)?`<h3>${E(s)}</h3>`:`<p>${E(s)}</p>`).join('')}</div>`}
+else{const x=r||draft||{name:'',cat:'',ing:[],steps:[],photo:''};window.ph=x.photo;m.innerHTML=`<h1>${r?'Edit':'New'} recipe</h1><input id="n" placeholder="Name" value="${E(x.name)}"><input id="c" placeholder="Category" value="${E(x.cat)}"><details><summary>Paste a copied recipe to auto-fill</summary><textarea id="p" rows="5" placeholder="Include the words Ingredients and Steps (or Instructions)"></textarea><button onclick="split()">Auto-fill</button></details>Ingredients (one per line)<textarea id="i" rows="8">${E(x.ing.join('\n'))}</textarea>Steps (one per line)<textarea id="s" rows="12">${E(x.steps.join('\n'))}</textarea>Photo<input type="file" accept="image/*" onchange="photo(this.files[0])"><button onclick="ph='';alert('Photo will be removed when you save.')">Remove photo</button><br><button class="p" onclick="keep()">Save</button><button onclick="back()">Cancel</button>`}}
+let wq='',hits=[],msg='',draft=null;
+async function search(){const t=$('w').value.trim();if(!t)return;wq=t;hits=[];msg='Searching…';results();
+try{const res=await fetch('https://www.themealdb.com/api/json/v1/1/search.php?s='+encodeURIComponent(t));if(!res.ok)throw 0;const d=await res.json();if(t!==wq)return;hits=d.meals||[];msg=hits.length?'':'Nothing found. Try a simpler word, or use Search Google and paste the recipe in Add.'}catch(e){msg='Could not connect. Check your internet and try again.'}if(view==='web')results()}
+function results(){$('o').innerHTML=msg&&!hits.length?`<p>${E(msg)}</p>`:hits.map((x,n)=>`<div class="c"><img src="${E(x.strMealThumb||'')}"><h2>${E(x.strMeal)}</h2>${E(x.strCategory||'')} · ${E(x.strArea||'')}<br><button class="p" onclick="use(${n})">Add and edit</button></div>`).join('')}
+function use(n){const x=hits[n],ing=[];for(let i=1;i<=20;i++){const a=(x['strIngredient'+i]||'').trim();if(a)ing.push(((x['strMeasure'+i]||'').trim()+' '+a).trim())}draft={name:x.strMeal,cat:x.strCategory||'Other',ing,steps:lines((x.strInstructions||'').replace(/\r/g,'')),photo:x.strMealThumb||''};go('edit')}
+function google(){const u='https://www.google.com/search?q='+encodeURIComponent(($('w').value.trim()||'Filipino')+' recipe ingredients and steps');window.Android?Android.open(u):window.open(u)}
+function split(){let part,ing=[],st=[];for(const l of lines($('p').value)){if(/^(ingredients|sangkap)\b.{0,20}$/i.test(l))part=ing;else if(/^(steps|instructions|directions|method|procedure|paraan)\b.{0,20}$/i.test(l))part=st;else if(part)part.push(l.replace(/^([-•*▢]|\d+[.)])\s+/,''))}if(!ing.length&&!st.length)return alert('Add an Ingredients or Steps heading to the text.');if(ing.length)$('i').value=ing.join('\n');if(st.length)$('s').value=st.join('\n')}
+function keep(){const n=$('n').value.trim();if(!n)return alert('Please enter a name.');const old=find(),r={id:old?old.id:String(Date.now()),name:n,cat:$('c').value.trim()||'Other',ing:lines($('i').value),steps:lines($('s').value),photo:ph,fav:!!(old&&old.fav)},before=R;R=old?R.map(x=>x===old?r:x):[...R,r];if(save())go('show',r.id);else R=before}
+function del(){if(confirm('Delete this recipe?')){R=R.filter(r=>r.id!==cur);save();go('list')}}
+function fav(){const r=find();r.fav=!r.fav;save();draw()}
+function photo(f){if(!f)return;const i=new Image;i.onload=()=>{const k=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ph=c.toDataURL('image/jpeg',.7)};i.src=URL.createObjectURL(f)}
+function backup(){const t=JSON.stringify(R);if(window.Android)return Android.save(t);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download='my-recipes.json';a.click()}
+async function restore(f){if(!f)return;try{const d=JSON.parse(await f.text());if(!d.every(r=>r.id&&r.name&&Array.isArray(r.ing)&&Array.isArray(r.steps)))throw 0;if(confirm('Replace all recipes with this backup?')){const b=R;R=d.map(r=>({...r,id:String(r.id).replace(/\W/g,''),cat:r.cat||'Other'}));if(!save())R=b;go('list')}}catch(e){alert('That is not a valid backup file.')}}
+function back(){if(view==='list')return false;view==='edit'&&cur?go('show',cur):go('list');return true}
+draw();
+</script>
